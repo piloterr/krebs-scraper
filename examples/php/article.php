@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php article.php
 
 $params = http_build_query([
-    'query' => 'https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/',
+    'query' => 'https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/krebs/article?' . $params);

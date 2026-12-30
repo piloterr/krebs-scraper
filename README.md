@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Krebs on Security Scraper API by Piloterr – scrape Krebs on Security data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=krebs-scraper"><img src="images/banner.png" alt="Krebs on Security Scraper API by Piloterr – scrape Krebs on Security data as JSON" width="100%"></a>
 </p>
 
 # Krebs on Security Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=krebs-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Krebs on Security Scraper API** lets you extract public data from Krebs on Security as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Krebs on Security Article API** — Read one Krebs on Security story: headline, byline, timestamps, and paragraphs.
-- **Krebs on Security Search API** — List Krebs on Security stories from the front page or a keyword.
+- **Krebs on Security Article API** — Get one Krebs on Security post as JSON: its page title and body paragraphs, ready for security research and monitoring.
+- **Krebs on Security Search API** — List post links from the Krebs on Security front page or a listing page, filter them by keyword, and get their titles and URLs.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Krebs on Security Article API](#krebs-on-security-article-api) | `/v2/krebs/article` | 100 | Read one Krebs on Security story |
-| [Krebs on Security Search API](#krebs-on-security-search-api) | `/v2/krebs/search` | 100 | List Krebs on Security stories from the front page or a keyword. |
+| [Krebs on Security Article API](#krebs-on-security-article-api) | `/v2/krebs/article` | 100 | Get one Krebs on Security post as JSON |
+| [Krebs on Security Search API](#krebs-on-security-search-api) | `/v2/krebs/search` | 100 | List post links from the Krebs on Security front page or a listing page, filter them by keyword, and get their titles and URLs. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=krebs-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Krebs on Security Article API
 
-Read one Krebs on Security story: headline, byline, timestamps, and paragraphs.
+Get one Krebs on Security post as JSON: its page title and body paragraphs, ready for security research and monitoring.
 
 `GET | POST https://api.piloterr.com/v2/krebs/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Krebs on Security story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Krebs on Security article URL. |
+| `query` | string | ✅ | Full URL of a post on krebsonsecurity.com. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/krebs/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+        "query": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
     },
     timeout=120,
 )
@@ -88,7 +88,7 @@ type KrebsOnSecurityArticle = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+  "query": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/krebs/article?${params}`, {
@@ -109,7 +109,7 @@ POST https://api.piloterr.com/v2/krebs/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/"}
+{"query": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/"}
 ```
 </details>
 
@@ -132,13 +132,13 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `paragraphs` | string[] |  |
+| `url` | string | URL of the post. |
+| `title` | string | Page title of the post, ending with the site name. |
+| `paragraphs` | string[] | Body text, one string per paragraph, at most 30. |
 
 ## Krebs on Security Search API
 
-List Krebs on Security stories from the front page or a keyword.
+List post links from the Krebs on Security front page or a listing page, filter them by keyword, and get their titles and URLs.
 
 `GET | POST https://api.piloterr.com/v2/krebs/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -146,8 +146,8 @@ List Krebs on Security stories from the front page or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a Krebs on Security URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | Keyword matched against front page link texts, a Krebs on Security URL, or empty for the front page. |
+| `page` | number | — | Page of the collected links, 20 entries per page. Starts at 1. |
 
 ### Python example
 
@@ -160,7 +160,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/krebs/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://krebsonsecurity.com",
+        "query": "microsoft",
     },
     timeout=120,
 )
@@ -188,7 +188,7 @@ type KrebsOnSecuritySearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://krebsonsecurity.com",
+  "query": "microsoft",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/krebs/search?${params}`, {
@@ -209,7 +209,7 @@ POST https://api.piloterr.com/v2/krebs/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://krebsonsecurity.com"}
+{"query": "microsoft"}
 ```
 </details>
 
@@ -221,16 +221,20 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
-      "title": "Lawmakers Probe Data Security at ID Verification Firms – Krebs on Security"
+      "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
+      "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge"
+    },
+    {
+      "url": "https://krebsonsecurity.com/2026/09/dutch-police-arrest-reformed-hacker-in-shiny-hunters-investigation/",
+      "title": "rearrested by the Dutch police"
     }
   ],
   "pagination": {
     "next": null,
     "page": 1,
-    "per_page": 16,
+    "per_page": 15,
     "total_pages": 1,
-    "total_results": 16
+    "total_results": 15
   }
 }
 ```
@@ -239,10 +243,10 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Links of this page, each with title and url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -276,7 +280,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Krebs on Security plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Krebs on Security plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=krebs-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -292,7 +296,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/krebs/article` **100**, `/v2/krebs/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/krebs/article` **100**, `/v2/krebs/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=krebs-scraper) for plans.
 
 ### What data does the Krebs on Security API return?
 
@@ -335,20 +339,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=krebs-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=krebs-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=krebs-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=krebs-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Krebs on Security is a trademark of its respective owner. This repository is not affiliated with or endorsed by Krebs on Security. Examples are released under the MIT license.</sub>
